@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db  # Use volume for MongoDB to persist data
+
+  redis:
+    image: redis/redis-stack-server
+    container_name: redis
+    ports:
+      - "6379:6379"  # No volume for Redis
+    command: ["redis-server", "--bind", "0.0.0.0"]
+
+volumes:
+  mongo-data:  # Define volume for MongoDB
